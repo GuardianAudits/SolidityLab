@@ -11,11 +11,11 @@ npm run build     # site/dist/ and site/amplify-rules.json
 npm run preview   # http://localhost:4321, same URL rules as Amplify
 ```
 
-Hosting: AWS Amplify app `SolidityLab` (us-east-1, manual deploys, branch `main`). After editing any
+Hosting: AWS Amplify app `SolidityLab`, id `d3bpomh8tu6shh` (us-east-1, manual deploys, branch `main`). After editing any
 page, publish with:
 
 ```sh
-APP_ID=<app id> ./deploy.sh
+APP_ID=d3bpomh8tu6shh ./deploy.sh
 ```
 
 What the build does to GitBook's markup:
