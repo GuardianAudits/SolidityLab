@@ -1,0 +1,14 @@
+{
+  "name": "solidity-lab-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "preview": "node preview.mjs"
+  },
+  "dependencies": {
+    "highlight.js": "11.10.0",
+    "highlightjs-solidity": "2.0.6",
+    "marked": "12.0.2"
+  }
+}
