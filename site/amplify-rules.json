@@ -1,0 +1,437 @@
+[
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors",
+    "target": "/encyclopedia-of-solidity-attack-vectors/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/",
+    "target": "/encyclopedia-of-solidity-attack-vectors",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/reentrancy",
+    "target": "/encyclopedia-of-solidity-attack-vectors/reentrancy/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/reentrancy/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/reentrancy",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/contract-cannot-accept-ether-dos",
+    "target": "/encyclopedia-of-solidity-attack-vectors/contract-cannot-accept-ether-dos/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/contract-cannot-accept-ether-dos/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/contract-cannot-accept-ether-dos",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/gas-griefing",
+    "target": "/encyclopedia-of-solidity-attack-vectors/gas-griefing/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/gas-griefing/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/gas-griefing",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/iscontract-manipulation",
+    "target": "/encyclopedia-of-solidity-attack-vectors/iscontract-manipulation/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/iscontract-manipulation/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/iscontract-manipulation",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/front-back-running",
+    "target": "/encyclopedia-of-solidity-attack-vectors/front-back-running/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/front-back-running/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/front-back-running",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/external-call-reverts-dos",
+    "target": "/encyclopedia-of-solidity-attack-vectors/external-call-reverts-dos/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/external-call-reverts-dos/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/external-call-reverts-dos",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/block.timestamp-manipulation",
+    "target": "/encyclopedia-of-solidity-attack-vectors/block.timestamp-manipulation/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/block.timestamp-manipulation/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/block.timestamp-manipulation",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/tx.origin-phishing-attack",
+    "target": "/encyclopedia-of-solidity-attack-vectors/tx.origin-phishing-attack/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/tx.origin-phishing-attack/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/tx.origin-phishing-attack",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/directly-sending-funds",
+    "target": "/encyclopedia-of-solidity-attack-vectors/directly-sending-funds/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/directly-sending-funds/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/directly-sending-funds",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/signature-malleability",
+    "target": "/encyclopedia-of-solidity-attack-vectors/signature-malleability/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-solidity-attack-vectors/signature-malleability/",
+    "target": "/encyclopedia-of-solidity-attack-vectors/signature-malleability",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs",
+    "target": "/encyclopedia-of-common-solidity-bugs/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/",
+    "target": "/encyclopedia-of-common-solidity-bugs",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/division-precision-loss",
+    "target": "/encyclopedia-of-common-solidity-bugs/division-precision-loss/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/division-precision-loss/",
+    "target": "/encyclopedia-of-common-solidity-bugs/division-precision-loss",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/unexpected-panic-revert",
+    "target": "/encyclopedia-of-common-solidity-bugs/unexpected-panic-revert/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/unexpected-panic-revert/",
+    "target": "/encyclopedia-of-common-solidity-bugs/unexpected-panic-revert",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/matching-to-from-addresses",
+    "target": "/encyclopedia-of-common-solidity-bugs/matching-to-from-addresses/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/matching-to-from-addresses/",
+    "target": "/encyclopedia-of-common-solidity-bugs/matching-to-from-addresses",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/forget-to-update-parallel-data-structures",
+    "target": "/encyclopedia-of-common-solidity-bugs/forget-to-update-parallel-data-structures/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/forget-to-update-parallel-data-structures/",
+    "target": "/encyclopedia-of-common-solidity-bugs/forget-to-update-parallel-data-structures",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/lack-of-success-checks",
+    "target": "/encyclopedia-of-common-solidity-bugs/lack-of-success-checks/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/lack-of-success-checks/",
+    "target": "/encyclopedia-of-common-solidity-bugs/lack-of-success-checks",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/lack-of-access-control",
+    "target": "/encyclopedia-of-common-solidity-bugs/lack-of-access-control/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/lack-of-access-control/",
+    "target": "/encyclopedia-of-common-solidity-bugs/lack-of-access-control",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/inaccurate-allowance",
+    "target": "/encyclopedia-of-common-solidity-bugs/inaccurate-allowance/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/inaccurate-allowance/",
+    "target": "/encyclopedia-of-common-solidity-bugs/inaccurate-allowance",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/overflow-underflow",
+    "target": "/encyclopedia-of-common-solidity-bugs/overflow-underflow/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/overflow-underflow/",
+    "target": "/encyclopedia-of-common-solidity-bugs/overflow-underflow",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/unsafe-erc20-operations",
+    "target": "/encyclopedia-of-common-solidity-bugs/unsafe-erc20-operations/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/unsafe-erc20-operations/",
+    "target": "/encyclopedia-of-common-solidity-bugs/unsafe-erc20-operations",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/lack-of-exception-handling",
+    "target": "/encyclopedia-of-common-solidity-bugs/lack-of-exception-handling/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/lack-of-exception-handling/",
+    "target": "/encyclopedia-of-common-solidity-bugs/lack-of-exception-handling",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/duplicate-values",
+    "target": "/encyclopedia-of-common-solidity-bugs/duplicate-values/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/duplicate-values/",
+    "target": "/encyclopedia-of-common-solidity-bugs/duplicate-values",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/asymmetrical-code",
+    "target": "/encyclopedia-of-common-solidity-bugs/asymmetrical-code/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/asymmetrical-code/",
+    "target": "/encyclopedia-of-common-solidity-bugs/asymmetrical-code",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/constant-protocol-parameters",
+    "target": "/encyclopedia-of-common-solidity-bugs/constant-protocol-parameters/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/constant-protocol-parameters/",
+    "target": "/encyclopedia-of-common-solidity-bugs/constant-protocol-parameters",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/storage-not-updated",
+    "target": "/encyclopedia-of-common-solidity-bugs/storage-not-updated/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/storage-not-updated/",
+    "target": "/encyclopedia-of-common-solidity-bugs/storage-not-updated",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/delete-item-unupdated-index",
+    "target": "/encyclopedia-of-common-solidity-bugs/delete-item-unupdated-index/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/delete-item-unupdated-index/",
+    "target": "/encyclopedia-of-common-solidity-bugs/delete-item-unupdated-index",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/native-vs-wrapped-handling",
+    "target": "/encyclopedia-of-common-solidity-bugs/native-vs-wrapped-handling/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/native-vs-wrapped-handling/",
+    "target": "/encyclopedia-of-common-solidity-bugs/native-vs-wrapped-handling",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/off-by-1",
+    "target": "/encyclopedia-of-common-solidity-bugs/off-by-1/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-common-solidity-bugs/off-by-1/",
+    "target": "/encyclopedia-of-common-solidity-bugs/off-by-1",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-security-research",
+    "target": "/encyclopedia-of-security-research/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/",
+    "target": "/encyclopedia-of-security-research",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/uniswap",
+    "target": "/encyclopedia-of-security-research/uniswap/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/uniswap/",
+    "target": "/encyclopedia-of-security-research/uniswap",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/layerzero",
+    "target": "/encyclopedia-of-security-research/layerzero/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/layerzero/",
+    "target": "/encyclopedia-of-security-research/layerzero",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/whitelists",
+    "target": "/encyclopedia-of-security-research/whitelists/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/whitelists/",
+    "target": "/encyclopedia-of-security-research/whitelists",
+    "status": "301"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/interfaces",
+    "target": "/encyclopedia-of-security-research/interfaces/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/encyclopedia-of-security-research/interfaces/",
+    "target": "/encyclopedia-of-security-research/interfaces",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook",
+    "target": "/the-auditors-handbook/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/",
+    "target": "/the-auditors-handbook",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process",
+    "target": "/the-auditors-handbook/the-auditing-process/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/",
+    "target": "/the-auditors-handbook/the-auditing-process",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/audit-setup-preparation",
+    "target": "/the-auditors-handbook/the-auditing-process/audit-setup-preparation/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/audit-setup-preparation/",
+    "target": "/the-auditors-handbook/the-auditing-process/audit-setup-preparation",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/beginning-the-audit",
+    "target": "/the-auditors-handbook/the-auditing-process/beginning-the-audit/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/beginning-the-audit/",
+    "target": "/the-auditors-handbook/the-auditing-process/beginning-the-audit",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/the-meat-of-the-audit",
+    "target": "/the-auditors-handbook/the-auditing-process/the-meat-of-the-audit/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/the-meat-of-the-audit/",
+    "target": "/the-auditors-handbook/the-auditing-process/the-meat-of-the-audit",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/writing-tests-and-pocs",
+    "target": "/the-auditors-handbook/the-auditing-process/writing-tests-and-pocs/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/writing-tests-and-pocs/",
+    "target": "/the-auditors-handbook/the-auditing-process/writing-tests-and-pocs",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/wrapping-up-the-audit",
+    "target": "/the-auditors-handbook/the-auditing-process/wrapping-up-the-audit/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/wrapping-up-the-audit/",
+    "target": "/the-auditors-handbook/the-auditing-process/wrapping-up-the-audit",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/after-the-audit",
+    "target": "/the-auditors-handbook/the-auditing-process/after-the-audit/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/after-the-audit/",
+    "target": "/the-auditors-handbook/the-auditing-process/after-the-audit",
+    "status": "301"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/addendum",
+    "target": "/the-auditors-handbook/the-auditing-process/addendum/index.html",
+    "status": "200"
+  },
+  {
+    "source": "/the-auditors-handbook/the-auditing-process/addendum/",
+    "target": "/the-auditors-handbook/the-auditing-process/addendum",
+    "status": "301"
+  },
+  {
+    "source": "/<*>",
+    "target": "/404.html",
+    "status": "404-200"
+  }
+]
