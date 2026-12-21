@@ -1,6 +1,7 @@
-# lab.guardianaudits.com
+# lab.guardian.security
 
 The Solidity Lab is served as a static site built from this repo's markdown, in place of GitBook.
+`lab.guardianaudits.com/*` redirects (`301`) to `https://lab.guardian.security/*` via CloudFront distribution `ERKNR1LM0118T` (`d10rcgzaw0is3c.cloudfront.net`) and CloudFront Function `lab-guardianaudits-to-lab-guardian-security`.
 `SUMMARY.md` is still the table of contents, and every page keeps the URL GitBook gave it
 (`/encyclopedia-of-solidity-attack-vectors/reentrancy`, no trailing slash).
 
