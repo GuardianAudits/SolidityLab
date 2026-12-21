@@ -1,5 +1,5 @@
 /**
- * Builds lab.guardianaudits.com from this repo's GitBook markdown.
+ * Builds lab.guardian.security from this repo's GitBook markdown.
  *
  *   cd site && npm ci && npm run build    → site/dist/
  *   npm run preview                       → http://localhost:4321 with the same URL rules
@@ -27,7 +27,7 @@ hljsSolidity(hljs);
 const here = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(here, "..");
 const DIST = resolve(here, "dist");
-const ORIGIN = "https://lab.guardianaudits.com";
+const ORIGIN = "https://lab.guardian.security";
 const SITE_NAME = "Guardian - Solidity Lab";
 
 // Lines left off the published site. Interfaces cites a finding from a client Guardian never names in public.
@@ -312,7 +312,7 @@ writeFileSync(
     "",
     false,
     -1,
-  ).replace('<link rel="canonical" href="https://lab.guardianaudits.com/404">', '<meta name="robots" content="noindex">'),
+  ).replace(`<link rel="canonical" href="${ORIGIN}/404">`, '<meta name="robots" content="noindex">'),
 );
 
 const today = new Date().toISOString().slice(0, 10);
