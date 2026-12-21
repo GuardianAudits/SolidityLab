@@ -67,3 +67,10 @@ You'll find that by giving more, your own experience is enhanced.
 Contribute to this knowledge base by opening a pull request on [Github](https://github.com/GuardianAudits/SolidityLab). Upon review, your change request will be merged and you will receive the `Contributor` role.
 
 </details>
+
+### More from Guardian
+
+- **[Guardian](https://guardian.security/)** — Institutional-grade smart contract audits, invariant fuzzing, pentesting, and 24/7 Managed Security.
+- **[Guardian Resource Hub](https://guardian.security/blog/)** — 400+ in-depth Web3 security guides, vulnerability analyses, and incident post-mortems.
+- **[Public Audit Portfolio](https://guardian.security/portfolio/)** — 360+ published smart contract security reports.
+- **[Careers at Guardian](https://guardian.security/careers/)** — Join our security research team.
