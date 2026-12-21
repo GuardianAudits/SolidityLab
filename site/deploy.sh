@@ -12,7 +12,9 @@ npm ci --silent
 npm run -s build
 
 aws amplify update-app --app-id "$APP_ID" --region "$REGION" \
-  --custom-rules file://amplify-rules.json --query 'app.name' --output text
+  --custom-rules file://amplify-rules.json \
+  --custom-headers "$(cat customHttp.yml)" \
+  --query 'app.name' --output text
 
 ZIP="$(mktemp -t solidity-lab).zip"
 (cd dist && zip -qr "$ZIP" .)
