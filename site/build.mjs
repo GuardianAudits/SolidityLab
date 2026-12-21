@@ -30,6 +30,15 @@ const ROOT = resolve(here, "..");
 const DIST = resolve(here, "dist");
 const ORIGIN = "https://lab.guardian.security";
 const SITE_NAME = "Guardian - Solidity Lab";
+const GA4_MEASUREMENT_ID = "G-74KFHNHED1";
+const GA4_LINKER_DOMAINS = [
+  "guardian.security",
+  "defender.guardian.security",
+  "lab.guardian.security",
+  "ops.guardian.security",
+  "sentry.guardianaudits.com",
+];
+const OG_IMAGE_URL = `${ORIGIN}/og-image.jpg`;
 
 // Lines left off the published site. Interfaces cites a finding from a client Guardian never names in public.
 const OMIT_LINES = [/^MIMSwap: \[H-05\]/];
@@ -242,6 +251,7 @@ function pageJsonLd(page, plainTitle, description, canonical, lastmod) {
     ...(description ? { description } : {}),
     url: canonical,
     ...(lastmod ? { dateModified: lastmod } : {}),
+    image: OG_IMAGE_URL,
     author: { "@id": ORG_LD["@id"] },
     publisher: { "@id": ORG_LD["@id"] },
     isPartOf: { "@id": `${ORIGIN}/#website` },
@@ -306,9 +316,18 @@ ${is404 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href
 <meta property="og:description" content="${escapeHtml(description)}">
 ${is404 ? "" : `<meta property="og:url" content="${canonical}">\n`}<meta property="og:site_name" content="${SITE_NAME}">
 <meta property="og:type" content="${ogType}">
-<meta name="twitter:card" content="summary">${ld}
+<meta property="og:image" content="${OG_IMAGE_URL}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@GuardianAudits">
+<meta name="twitter:title" content="${escapeHtml(plainTitle)}">
+<meta name="twitter:description" content="${escapeHtml(description)}">
+<meta name="twitter:image" content="${OG_IMAGE_URL}">${ld}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${CSS}</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA4_MEASUREMENT_ID}',{linker:{domains:${JSON.stringify(GA4_LINKER_DOMAINS)}}});</script>
 </head>
 <body>
 <header class="top">
@@ -368,6 +387,7 @@ for (const a of assets) {
 }
 cpSync(join(here, "favicon.svg"), join(DIST, "favicon.svg"));
 cpSync(join(here, "brand-mark.svg"), join(DIST, "brand-mark.svg"));
+cpSync(join(here, "og-image.jpg"), join(DIST, "og-image.jpg"));
 
 writeFileSync(
   join(DIST, "404.html"),
