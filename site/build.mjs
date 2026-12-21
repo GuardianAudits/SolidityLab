@@ -15,6 +15,7 @@
  * Relative links to .md files become page URLs; images are copied into dist/ at their
  * repo paths.
  */
+import { execFileSync } from "node:child_process";
 import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname, join, posix, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -207,7 +208,66 @@ function render(page) {
 
 // ---------- layout ----------
 
-const stripEmoji = (s) => s.replace(/[\p{Extended_Pictographic}⃣️‍]/gu, "").replace(/\s+/g, " ").trim();
+// Strip keycap sequences (e.g. 1️⃣, 2️⃣) before stripping emoji so stray digits never pollute <title> / og:title.
+const stripEmoji = (s) =>
+  s
+    .replace(/[0-9#*]\uFE0F?\u20E3/gu, "")
+    .replace(/[\p{Extended_Pictographic}\u20E3\uFE0F\u200D]/gu, "")
+    .replace(/\s+/g, " ")
+    .trim();
+
+const ORG_LD = {
+  "@type": "Organization",
+  "@id": "https://guardian.security/#organization",
+  name: "Guardian",
+  url: "https://guardian.security/",
+  sameAs: ["https://github.com/GuardianAudits", "https://x.com/GuardianAudits"],
+};
+
+function pageJsonLd(page, plainTitle, description, canonical, lastmod) {
+  const website = {
+    "@type": "WebSite",
+    "@id": `${ORIGIN}/#website`,
+    url: `${ORIGIN}/`,
+    name: SITE_NAME,
+    publisher: { "@id": ORG_LD["@id"] },
+  };
+  if (page.url === "/") {
+    return { "@context": "https://schema.org", "@graph": [ORG_LD, website] };
+  }
+  const article = {
+    "@type": "TechArticle",
+    "@id": `${canonical}#article`,
+    headline: plainTitle,
+    ...(description ? { description } : {}),
+    url: canonical,
+    ...(lastmod ? { dateModified: lastmod } : {}),
+    author: { "@id": ORG_LD["@id"] },
+    publisher: { "@id": ORG_LD["@id"] },
+    isPartOf: { "@id": `${ORIGIN}/#website` },
+  };
+  const breadcrumb = {
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${ORIGIN}/` },
+      { "@type": "ListItem", position: 2, name: plainTitle, item: canonical },
+    ],
+  };
+  return { "@context": "https://schema.org", "@graph": [ORG_LD, website, article, breadcrumb] };
+}
+
+function gitLastMod(file, fallback) {
+  try {
+    const out = execFileSync("git", ["log", "-1", "--format=%cs", "--", file], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    return /^\d{4}-\d{2}-\d{2}$/.test(out) ? out : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
 function nav(current) {
   const items = pages
@@ -221,12 +281,15 @@ function nav(current) {
 
 const CSS = readFileSync(join(here, "site.css"), "utf8");
 
-function layout(page, body, description, hasTweet, index) {
+function layout(page, body, description, hasTweet, index, lastmod = "") {
   const prev = pages[index - 1];
   const next = pages[index + 1];
+  const is404 = page.url === "/404";
   const plainTitle = stripEmoji(page.title);
   const title = page.url === "/" ? SITE_NAME : `${plainTitle} | ${SITE_NAME}`;
   const canonical = ORIGIN + page.url;
+  const ogType = page.url === "/" ? "website" : "article";
+  const ld = is404 ? "" : `\n<script type="application/ld+json">${JSON.stringify(pageJsonLd(page, plainTitle, description, canonical, lastmod)).replace(/</g, "\\u003c")}</script>`;
   const pager = [
     prev ? `<a class="pager-prev" href="${prev.url}"><span>Previous</span>${escapeHtml(prev.title)}</a>` : "<span></span>",
     next ? `<a class="pager-next" href="${next.url}"><span>Next</span>${escapeHtml(next.title)}</a>` : "<span></span>",
@@ -238,13 +301,12 @@ function layout(page, body, description, hasTweet, index) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${escapeHtml(title)}</title>
 <meta name="description" content="${escapeHtml(description)}">
-<link rel="canonical" href="${canonical}">
+${is404 ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${canonical}">`}
 <meta property="og:title" content="${escapeHtml(plainTitle)}">
 <meta property="og:description" content="${escapeHtml(description)}">
-<meta property="og:url" content="${canonical}">
-<meta property="og:site_name" content="${SITE_NAME}">
-<meta property="og:type" content="article">
-<meta name="twitter:card" content="summary">
+${is404 ? "" : `<meta property="og:url" content="${canonical}">\n`}<meta property="og:site_name" content="${SITE_NAME}">
+<meta property="og:type" content="${ogType}">
+<meta name="twitter:card" content="summary">${ld}
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${CSS}</style>
 </head>
@@ -290,11 +352,14 @@ ${hasTweet ? `<script>
 rmSync(DIST, { recursive: true, force: true });
 mkdirSync(DIST, { recursive: true });
 
+const today = new Date().toISOString().slice(0, 10);
+const lastMods = new Map(pages.map((p) => [p.url, gitLastMod(p.file, today)]));
+
 pages.forEach((page, i) => {
   const { html, description, hasTweet } = render(page);
   const out = page.url === "/" ? join(DIST, "index.html") : join(DIST, page.url.slice(1), "index.html");
   mkdirSync(dirname(out), { recursive: true });
-  writeFileSync(out, layout(page, html, description, hasTweet, i));
+  writeFileSync(out, layout(page, html, description, hasTweet, i, lastMods.get(page.url) || today));
 });
 
 for (const a of assets) {
@@ -312,14 +377,13 @@ writeFileSync(
     "",
     false,
     -1,
-  ).replace(`<link rel="canonical" href="${ORIGIN}/404">`, '<meta name="robots" content="noindex">'),
+  ),
 );
 
-const today = new Date().toISOString().slice(0, 10);
 writeFileSync(
   join(DIST, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages
-    .map((p) => `  <url><loc>${ORIGIN}${p.url}</loc><lastmod>${today}</lastmod></url>`)
+    .map((p) => `  <url><loc>${ORIGIN}${p.url}</loc><lastmod>${lastMods.get(p.url) || today}</lastmod></url>`)
     .join("\n")}\n</urlset>\n`,
 );
 writeFileSync(join(DIST, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
